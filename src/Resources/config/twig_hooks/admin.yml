@@ -1,0 +1,46 @@
+# What the plugin adds to the Sylius admin CRUD pages of a product's items. The pages read their hooks
+# under the prefix set in routing/admin.yml (vars.hook_prefix) before the common ones.
+sylius_twig_hooks:
+    hooks:
+        'vldmrk_admin.what_in_box.index.content.header':
+            breadcrumbs:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/index/breadcrumbs.html.twig'
+                priority: 100
+
+        'vldmrk_admin.what_in_box.index.content.header.title_block':
+            title:
+                template: '@SyliusAdmin/shared/crud/common/content/header/title_block/title.html.twig'
+                configuration:
+                    icon: 'tabler:box'
+                priority: 100
+
+        'vldmrk_admin.what_in_box.create.content.header':
+            breadcrumbs:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/create/breadcrumbs.html.twig'
+                priority: 100
+
+        'vldmrk_admin.what_in_box.update.content.header':
+            breadcrumbs:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/update/breadcrumbs.html.twig'
+                priority: 100
+
+        'vldmrk_admin.what_in_box.create.content.form.sections.general':
+            default:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/form.html.twig'
+                priority: 0
+
+        'vldmrk_admin.what_in_box.update.content.form.sections.general':
+            default:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/form.html.twig'
+                priority: 0
+
+        # The link to the items from the product pages.
+        'sylius_admin.product.update.content.header.title_block.actions':
+            what_in_box:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/product/what_in_box_link.html.twig'
+                priority: 150
+
+        'sylius_admin.product.show.content.header.title_block.actions':
+            what_in_box:
+                template: '@VldmrkSyliusWhatInBoxPlugin/admin/product/what_in_box_link.html.twig'
+                priority: 50

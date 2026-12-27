@@ -1,0 +1,13 @@
+{% from '@SyliusAdmin/shared/helper/breadcrumbs.html.twig' import breadcrumbs %}
+
+{% set what_in_box = hookable_metadata.context.resource %}
+{% set product = what_in_box.product %}
+
+{{ breadcrumbs([
+    { name: 'sylius.ui.dashboard', url: path('sylius_admin_dashboard'), active: false },
+    { name: 'sylius.ui.products'|trans, url: path('sylius_admin_product_index'), active: false },
+    { name: product.name|default(product.code), url: path('sylius_admin_product_show', {'id': product.id}), active: false },
+    { name: 'vldmrk.ui.what_in_box'|trans, url: path('vldmrk_admin_what_in_box_index', {'productId': product.id}), active: false },
+    { name: what_in_box.title|default(what_in_box.code), active: false },
+    { name: 'sylius.ui.edit'|trans, active: true },
+]) }}

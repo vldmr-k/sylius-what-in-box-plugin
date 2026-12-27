@@ -1,0 +1,8 @@
+vldmrk:
+    ui:
+        what_in_boxes: Комплектація
+        what_in_box: Комплектація
+    form:
+        what_in_box:
+            title: Назва
+            description: Опис

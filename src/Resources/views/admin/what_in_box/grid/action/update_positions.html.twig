@@ -1,0 +1,13 @@
+{# The Sylius "Save positions" button (the one of product variants), posting to the plugin's route. #}
+<button class="btn"
+    {{ stimulus_controller('@sylius/admin-bundle/save-positions', {
+        url: path('vldmrk_admin_what_in_box_update_positions', {productId: options.productId}),
+        csrfToken: sylius_csrf_protection_enabled() ? csrf_token('update-what-in-box-position') : null,
+        inputSelector: '.vldmrk-what-in-box-position',
+        dataKey: 'whatInBoxes',
+    }) }}
+    {{ stimulus_action('@sylius/admin-bundle/save-positions', 'submit') }}
+>
+    {{ ux_icon(action.icon|default('tabler:check'), {'class': 'icon dropdown-item-icon'}) }}
+    {{ 'sylius.ui.save_positions'|trans }}
+</button>

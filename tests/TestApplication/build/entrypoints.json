@@ -1,0 +1,11 @@
+{
+    "entrypoints": {
+        "admin-entry": {"js": [], "css": []},
+        "admin-product-entry": {"js": [], "css": []},
+        "app-admin-entry": {"js": [], "css": []},
+        "plugin-admin-entry": {"js": [], "css": []},
+        "shop-entry": {"js": [], "css": []},
+        "app-shop-entry": {"js": [], "css": []},
+        "plugin-shop-entry": {"js": [], "css": []}
+    }
+}

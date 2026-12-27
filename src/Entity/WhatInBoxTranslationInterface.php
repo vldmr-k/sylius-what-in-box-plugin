@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Vldmrk\SyliusWhatInBoxPlugin\Entity;
 
-use Sylius\Component\Resource\Model\ResourceInterface;
-use Sylius\Component\Resource\Model\TranslationInterface;
+use Sylius\Resource\Model\ResourceInterface;
+use Sylius\Resource\Model\TranslationInterface;
 
 interface WhatInBoxTranslationInterface extends ResourceInterface, TranslationInterface
 {

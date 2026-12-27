@@ -1,42 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<doctrine-mapping xmlns="https://doctrine-project.org/schemas/orm/doctrine-mapping"
-                  xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xmlns:gedmo="http://gediminasm.org/schemas/orm/doctrine-extensions-mapping"
-                  xsi:schemaLocation="https://doctrine-project.org/schemas/orm/doctrine-mapping
-                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          http://doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
 
     <mapped-superclass name="Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBox" table="vldmrk_product_what_in_box">
         <id name="id" column="id" type="integer">
             <generator strategy="AUTO"/>
         </id>
 
-        <field name="code" column="code" type="string" length="64" unique="true"/>
+        <field name="code" column="code" type="string" length="128" unique="true"/>
 
         <field name="enabled" column="enabled" type="boolean"/>
 
-        <field name="quantity" type="integer" nullable="false">
+        <field name="quantity" column="quantity" type="integer">
             <options>
                 <option name="comment">The number of items inside the box.</option>
-                <option name="default">0</option>
+                <option name="default">1</option>
             </options>
         </field>
 
-        <field name="position" type="integer">
-            <gedmo:sortable-position />
+        <field name="position" column="position" type="integer">
+            <gedmo:sortable-position/>
         </field>
-
-        <many-to-one target-entity="Sylius\Component\Product\Model\ProductInterface" field="product" mapped-by="whatInBox">
-            <join-column name="product_id" referenced-column-name="id" nullable="false" on-delete="CASCADE" />
-            <gedmo:sortable-group />
-        </many-to-one>
-
-        <one-to-one field="image" target-entity="Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxImageInterface" mapped-by="owner" orphan-removal="true">
-            <cascade>
-                <cascade-all/>
-            </cascade>
-        </one-to-one>
-
 
         <field name="createdAt" column="created_at" type="datetime" nullable="true">
             <gedmo:timestampable on="create"/>
@@ -46,5 +34,15 @@
             <gedmo:timestampable on="update"/>
         </field>
 
+        <one-to-one field="image" target-entity="Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxImageInterface" mapped-by="owner" orphan-removal="true">
+            <cascade>
+                <cascade-all/>
+            </cascade>
+        </one-to-one>
+
+        <many-to-one field="product" target-entity="Sylius\Component\Product\Model\ProductInterface">
+            <join-column name="product_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+            <gedmo:sortable-group/>
+        </many-to-one>
     </mapped-superclass>
 </doctrine-mapping>

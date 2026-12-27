@@ -1,0 +1,6 @@
+{% set product = hookable_metadata.context.resource %}
+
+<a class="btn" href="{{ path('vldmrk_admin_what_in_box_index', {'productId': product.id}) }}">
+    {{ ux_icon('tabler:box') }}
+    {{ 'vldmrk.ui.what_in_box'|trans }}
+</a>

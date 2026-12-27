@@ -1,0 +1,23 @@
+imports:
+    - { resource: '@VldmrkSyliusWhatInBoxPlugin/Resources/config/config.yml' }
+
+parameters:
+    # Uploaded test images stay in the test cache, not in the test application's public dir.
+    sylius_core.images_dir: '%kernel.cache_dir%/media/image'
+
+# The pages are rendered without built assets: every build is an empty one.
+framework:
+    assets:
+        packages:
+            shop: { json_manifest_path: '%kernel.project_dir%/../../../tests/TestApplication/build/manifest.json' }
+            admin: { json_manifest_path: '%kernel.project_dir%/../../../tests/TestApplication/build/manifest.json' }
+            app.admin: { json_manifest_path: '%kernel.project_dir%/../../../tests/TestApplication/build/manifest.json' }
+            app.shop: { json_manifest_path: '%kernel.project_dir%/../../../tests/TestApplication/build/manifest.json' }
+
+webpack_encore:
+    output_path: '%kernel.project_dir%/../../../tests/TestApplication/build'
+    builds:
+        shop: '%kernel.project_dir%/../../../tests/TestApplication/build'
+        admin: '%kernel.project_dir%/../../../tests/TestApplication/build'
+        app.admin: '%kernel.project_dir%/../../../tests/TestApplication/build'
+        app.shop: '%kernel.project_dir%/../../../tests/TestApplication/build'

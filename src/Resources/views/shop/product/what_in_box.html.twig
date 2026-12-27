@@ -1,0 +1,17 @@
+{# The "What's in the box" block of the product page; renders nothing for a product without items. #}
+{% if items is not empty %}
+    <div class="mb-6" role="region" aria-labelledby="what-in-box-heading">
+        <h2 class="mb-5" id="what-in-box-heading">{{ 'vldmrk.ui.what_in_box'|trans }}</h2>
+        <div class="row row-cols-2 row-cols-md-4 row-cols-lg-6 g-4">
+            {% for item in items %}
+                <div class="col">
+                    <div class="text-center">
+                        {% include '@VldmrkSyliusWhatInBoxPlugin/what_in_box/image.html.twig' with {what_in_box: item, filter: 'sylius_shop_product_thumbnail', class: 'img-fluid rounded-3 mb-2'} only %}
+                        <div>{{ item.title }}</div>
+                        <div class="text-body-tertiary">&times; {{ item.quantity }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}

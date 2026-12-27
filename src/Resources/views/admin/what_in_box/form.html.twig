@@ -1,0 +1,24 @@
+{% from '@SyliusAdmin/shared/helper/translations.html.twig' import default as translations %}
+
+{% set form = hookable_metadata.context.form %}
+{% set what_in_box = hookable_metadata.context.resource %}
+
+<div class="col-12 col-md-6">
+    {{ form_row(form.code) }}
+    {{ form_row(form.enabled) }}
+    <div class="row">
+        <div class="col-6">{{ form_row(form.quantity) }}</div>
+        <div class="col-6">{{ form_row(form.position) }}</div>
+    </div>
+</div>
+<div class="col-12 col-md-6">
+    {% if what_in_box.image is not null %}
+        <div class="mb-3">
+            {% include '@VldmrkSyliusWhatInBoxPlugin/what_in_box/image.html.twig' with {what_in_box: what_in_box, filter: 'sylius_admin_product_thumbnail', class: 'img-thumbnail'} only %}
+        </div>
+    {% endif %}
+    {{ form_row(form.image.file) }}
+</div>
+<div class="col-12 mt-3">
+    {{ translations(form.translations) }}
+</div>
