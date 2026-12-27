@@ -1,6 +1,17 @@
 Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBox:
-  properties:
-    code:
-      - NotBlank:
-          message: 'vldmrk.what_in_box.code.not_blank'
-          groups: ['sylius']
+    constraints:
+        - Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity:
+            fields: [code]
+            message: vldmrk.what_in_box.code.unique
+            groups: [sylius]
+    properties:
+        code:
+            - NotBlank:
+                message: vldmrk.what_in_box.code.not_blank
+                groups: [sylius]
+            - Length:
+                max: 128
+                groups: [sylius]
+        quantity:
+            - PositiveOrZero:
+                groups: [sylius]

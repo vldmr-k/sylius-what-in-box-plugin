@@ -1,0 +1,10 @@
+# The block on the shop product page: after the product info (gallery, summary, tabs), before the associations.
+# A shop moves or hides it in its own sylius_twig_hooks config (`enabled: false`).
+sylius_twig_hooks:
+    hooks:
+        'sylius_shop.product.show.content':
+            what_in_box:
+                component: 'vldmrk_what_in_box:product:what_in_box'
+                props:
+                    product: '@=_context.product'
+                priority: 75

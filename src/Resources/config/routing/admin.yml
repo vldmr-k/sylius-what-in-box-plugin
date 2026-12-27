@@ -1,0 +1,91 @@
+# The items of a product, on the Sylius admin CRUD pages; what the plugin adds to them is hooked in
+# (twig_hooks/admin.yml) under the hook prefix vldmrk_admin.what_in_box.
+vldmrk_admin_what_in_box_index:
+    path: /
+    methods: [GET]
+    defaults:
+        _controller: vldmrk.controller.what_in_box::indexAction
+        _sylius:
+            template: '@SyliusAdmin/shared/crud/index.html.twig'
+            grid: vldmrk_admin_what_in_box
+            section: admin
+            permission: true
+            vars:
+                hook_prefix: vldmrk_admin.what_in_box
+                product: "expr:notFoundOnNull(service('sylius.repository.product').find($productId))"
+                route:
+                    parameters:
+                        productId: $productId
+
+vldmrk_admin_what_in_box_create:
+    path: /new
+    methods: [GET, POST]
+    defaults:
+        _controller: vldmrk.controller.what_in_box::createAction
+        _sylius:
+            factory:
+                method: createForProduct
+                arguments:
+                    - "expr:notFoundOnNull(service('sylius.repository.product').find($productId))"
+            template: '@SyliusAdmin/shared/crud/create.html.twig'
+            section: admin
+            redirect:
+                route: vldmrk_admin_what_in_box_index
+                parameters: { productId: $productId }
+            permission: true
+            vars:
+                hook_prefix: vldmrk_admin.what_in_box
+                route:
+                    parameters:
+                        productId: $productId
+
+vldmrk_admin_what_in_box_update:
+    path: /{id}/edit
+    methods: [GET, PUT]
+    defaults:
+        _controller: vldmrk.controller.what_in_box::updateAction
+        _sylius:
+            template: '@SyliusAdmin/shared/crud/update.html.twig'
+            section: admin
+            redirect:
+                route: vldmrk_admin_what_in_box_index
+                parameters: { productId: $productId }
+            permission: true
+            repository:
+                method: findOneByIdAndProductId
+                arguments:
+                    id: $id
+                    productId: $productId
+            vars:
+                hook_prefix: vldmrk_admin.what_in_box
+                route:
+                    parameters:
+                        id: $id
+                        productId: $productId
+
+vldmrk_admin_what_in_box_delete:
+    path: /{id}
+    methods: [DELETE]
+    defaults:
+        _controller: vldmrk.controller.what_in_box::deleteAction
+        _sylius:
+            section: admin
+            redirect:
+                route: vldmrk_admin_what_in_box_index
+                parameters: { productId: $productId }
+            permission: true
+            repository:
+                method: findOneByIdAndProductId
+                arguments:
+                    id: $id
+                    productId: $productId
+
+vldmrk_admin_what_in_box_update_positions:
+    path: /positions
+    methods: [PUT]
+    defaults:
+        _controller: vldmrk.controller.what_in_box::updatePositionsAction
+        _format: json
+        _sylius:
+            section: admin
+            permission: true

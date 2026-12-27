@@ -1,19 +1,23 @@
-# config/resources.yaml
 sylius_resource:
-  resources:
-    vldmrk.what_in_box:
-      driver: doctrine/orm # You can use also different driver here
-      classes:
-        controller: Vldmrk\SyliusWhatInBoxPlugin\Controller\WhatInBoxController
-        model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBox
-        repository: Vldmrk\SyliusWhatInBoxPlugin\Repository\WhatInBoxRepository
-        factory: Vldmrk\SyliusWhatInBoxPlugin\Factory\WhatInBoxFactory
-        form: Vldmrk\SyliusWhatInBoxPlugin\Form\Type\WhatInBoxType
-      translation:
-        classes:
-          model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxTranslation
+    resources:
+        vldmrk.what_in_box:
+            driver: doctrine/orm
+            classes:
+                model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBox
+                interface: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxInterface
+                controller: Vldmrk\SyliusWhatInBoxPlugin\Controller\WhatInBoxController
+                repository: Vldmrk\SyliusWhatInBoxPlugin\Repository\WhatInBoxRepository
+                factory: Vldmrk\SyliusWhatInBoxPlugin\Factory\WhatInBoxFactory
+                form: Vldmrk\SyliusWhatInBoxPlugin\Form\Type\WhatInBoxType
+            translation:
+                classes:
+                    model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxTranslation
+                    interface: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxTranslationInterface
+                    form: Vldmrk\SyliusWhatInBoxPlugin\Form\Type\WhatInBoxTranslationType
 
-    vldmrk.what_in_box_image:
-      driver: doctrine/orm
-      classes:
-        model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxImage
+        vldmrk.what_in_box_image:
+            driver: doctrine/orm
+            classes:
+                model: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxImage
+                interface: Vldmrk\SyliusWhatInBoxPlugin\Entity\WhatInBoxImageInterface
+                form: Vldmrk\SyliusWhatInBoxPlugin\Form\Type\WhatInBoxImageType

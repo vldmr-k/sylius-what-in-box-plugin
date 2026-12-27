@@ -1,72 +1,58 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Vldmrk\SyliusWhatInBoxPlugin\Controller;
 
 use Sylius\Bundle\ResourceBundle\Controller\ResourceController;
-use Sylius\Component\Core\Model\ProductVariantInterface;
-use Sylius\Component\Resource\ResourceActions;
+use Sylius\Resource\ResourceActions;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpException;
+use Vldmrk\SyliusWhatInBoxPlugin\Repository\WhatInBoxRepositoryInterface;
 
 class WhatInBoxController extends ResourceController
 {
+    public const POSITIONS_CSRF_TOKEN_ID = 'update-what-in-box-position';
 
     /**
-     * @throws HttpException
-     *
-     * @psalm-suppress DeprecatedMethod
+     * Saves the positions sent by the "Save positions" button of the admin grid
+     * (the Sylius `save-positions` Stimulus controller): `{whatInBoxes: [{id, position}], _csrf_token}`.
+     * Only items of the product in the URL are changed.
      */
     public function updatePositionsAction(Request $request): Response
     {
         $configuration = $this->requestConfigurationFactory->create($this->metadata, $request);
         $this->isGrantedOr403($configuration, ResourceActions::UPDATE);
-        $productVariantsToUpdate = $this->getParameterFromRequest($request, 'whatInBoxPositions');
 
-        if ($configuration->isCsrfProtectionEnabled() && !$this->isCsrfTokenValid('update-product-what-in-box-position', (string) $request->request->get('_csrf_token'))) {
+        /** @var array{whatInBoxes?: list<array{id?: mixed, position?: mixed}>, _csrf_token?: string} $data */
+        $data = json_decode($request->getContent(), true) ?? [];
+
+        if ($configuration->isCsrfProtectionEnabled() && !$this->isCsrfTokenValid(self::POSITIONS_CSRF_TOKEN_ID, $data['_csrf_token'] ?? '')) {
             throw new HttpException(Response::HTTP_FORBIDDEN, 'Invalid csrf token.');
         }
 
-        if (in_array($request->getMethod(), ['POST', 'PUT', 'PATCH'], true) && null !== $productVariantsToUpdate) {
-            foreach ($productVariantsToUpdate as $productVariantToUpdate) {
-                if (!is_numeric($productVariantToUpdate['position'])) {
-                    throw new HttpException(
-                        Response::HTTP_NOT_ACCEPTABLE,
-                        sprintf('The product variant position "%s" is invalid.', $productVariantToUpdate['position']),
-                    );
-                }
+        /** @var WhatInBoxRepositoryInterface $repository */
+        $repository = $this->repository;
+        $productId = $request->attributes->get('productId');
 
-                /** @var ProductVariantInterface $productVariant */
-                $productVariant = $this->repository->findOneBy(['id' => $productVariantToUpdate['id']]);
-                $productVariant->setPosition((int) $productVariantToUpdate['position']);
-                $this->manager->flush();
+        foreach ($data['whatInBoxes'] ?? [] as $row) {
+            $position = $row['position'] ?? null;
+            if (!is_numeric($position)) {
+                throw new HttpException(Response::HTTP_NOT_ACCEPTABLE, sprintf('The position "%s" is invalid.', is_scalar($position) ? (string) $position : get_debug_type($position)));
             }
+
+            $whatInBox = $repository->findOneByIdAndProductId($row['id'] ?? null, $productId);
+            if (null === $whatInBox) {
+                throw new HttpException(Response::HTTP_NOT_FOUND, 'The item does not belong to the product.');
+            }
+
+            // One flush per item, as Sylius does for variants: the sortable extension moves the others on each.
+            $whatInBox->setPosition((int) $position);
+            $this->manager->flush();
         }
 
         return new JsonResponse();
-    }
-
-    /**
-     * @return mixed
-     *
-     * @deprecated This function will be removed in Sylius 2.0, since Symfony 5.4, use explicit input sources instead
-     * based on Symfony\Component\HttpFoundation\Request::get
-     */
-    private function getParameterFromRequest(Request $request, string $key)
-    {
-        if ($request !== $result = $request->attributes->get($key, $request)) {
-            return $result;
-        }
-
-        if ($request->query->has($key)) {
-            return $request->query->all()[$key];
-        }
-
-        if ($request->request->has($key)) {
-            return $request->request->all()[$key];
-        }
-
-        return null;
     }
 }

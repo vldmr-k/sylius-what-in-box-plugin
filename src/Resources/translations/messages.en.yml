@@ -1,12 +1,8 @@
 vldmrk:
-  ui:
-    what_in_boxes: What In Boxes
-    manage_what_in_box: Manage What In Box
-    what_in_box: What In Box
-    what_in_box_list: What In Box List
-    edit_what_in_box: Edit What In Box
-    new_what_in_box: New What In Box
-  form:
-    what_in_box:
-      title: Title
-      description: Description
+    ui:
+        what_in_boxes: What in the box
+        what_in_box: What in the box
+    form:
+        what_in_box:
+            title: Title
+            description: Description

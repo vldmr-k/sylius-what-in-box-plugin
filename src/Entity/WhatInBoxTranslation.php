@@ -1,23 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Vldmrk\SyliusWhatInBoxPlugin\Entity;
 
-use Sylius\Component\Resource\Model\AbstractTranslation;
-
+use Sylius\Resource\Model\AbstractTranslation;
 
 class WhatInBoxTranslation extends AbstractTranslation implements WhatInBoxTranslationInterface
 {
-
-    /** @var int */
+    /** @var int|null */
     protected $id;
 
-    /** @var string|null */
-    protected $title;
+    protected ?string $title = null;
 
-    /** @var string|null */
-    protected $description;
+    protected ?string $description = null;
 
-    public function getId()
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -41,6 +39,4 @@ class WhatInBoxTranslation extends AbstractTranslation implements WhatInBoxTrans
     {
         $this->description = $description;
     }
-
-
 }

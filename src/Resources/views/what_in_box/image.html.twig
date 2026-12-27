@@ -1,0 +1,17 @@
+{#
+    The image of a what-in-box item, the one place that turns it into a URL (admin grid, admin form, shop block).
+    Override it (templates/bundles/VldmrkSyliusWhatInBoxPlugin/what_in_box/image.html.twig) to serve the images
+    from elsewhere.
+
+    Variables:
+    - what_in_box: the item (WhatInBoxInterface); its image is what_in_box.image, the file path what_in_box.image.path
+    - filter:      the LiipImagine filter the place asks for (sylius_admin_product_thumbnail, sylius_shop_product_thumbnail)
+    - class:       CSS classes of the <img>
+#}
+{% set image = what_in_box.image %}
+{% if image is not null and image.path is not empty %}
+    {% set src = image.path|imagine_filter(filter|default('sylius_shop_product_thumbnail')) %}
+{% else %}
+    {% set src = asset('bundles/syliusui/images/200x200.png') %}
+{% endif %}
+<img src="{{ src }}" alt="{{ what_in_box.title }}" class="{{ class|default('img-fluid') }}" loading="lazy" />

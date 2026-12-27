@@ -1,3 +1,7 @@
+# Import under the admin prefix:
+#   vldmrk_what_in_box_admin:
+#       resource: '@VldmrkSyliusWhatInBoxPlugin/Resources/config/admin_routing.yml'
+#       prefix: '/%sylius_admin.path_name%'
 vldmrk_admin_what_in_box:
-  resource: "@VldmrkSyliusWhatInBoxPlugin/Resources/config/routing/admin/what_in_box.yml"
-  prefix: /products/{productId}/what-in-box/
+    resource: '@VldmrkSyliusWhatInBoxPlugin/Resources/config/routing/admin.yml'
+    prefix: /products/{productId}/what-in-box

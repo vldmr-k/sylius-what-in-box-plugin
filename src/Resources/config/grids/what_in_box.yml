@@ -1,68 +1,90 @@
 sylius_grid:
-  grids:
-    vldmrk_admin_what_in_box:
-      driver:
-        name: doctrine/orm
-        options:
-          class: "%vldmrk.model.what_in_box.class%"
-          repository:
-            method: createQueryBuilderByProductId
-            arguments: ["%locale%", $productId]
-      sorting:
-        position: asc
-      fields:
-        code:
-          type: string
-          label: sylius.ui.code
-          sortable: ~
-        title:
-          type: string
-          label: sylius.ui.title
-          sortable: title
-        image:
-          type: twig
-          label: sylius.ui.image
-          path: .
-          options:
-            template: "@VldmrkSyliusWhatInBoxPlugin/Admin/Grid/Field/_image.html.twig"
-        position:
-          type: twig
-          label: sylius.ui.position
-          path: .
-          sortable: position
-          options:
-            template: "@VldmrkSyliusWhatInBoxPlugin/Admin/Grid/Field/_position.html.twig"
-      filters:
-        code:
-          type: string
-          label: sylius.ui.code
-        title:
-          type: string
-          label: sylius.ui.title
-      actions:
-        main:
-          update_positions:
-            type: update_what_in_box_positions
-            options:
-              productId: $productId
-          create:
-            type: create
-            options:
-              link:
-                parameters: { productId: $productId }
-
-        item:
-          update:
-            type: update
-            options:
-              link:
-                parameters:
-                  id: resource.id
-                  productId: $productId
-          delete:
-            type: delete
-            options:
-              link:
-                parameters:
-                  id: resource.id
-                  productId: $productId
+    templates:
+        action:
+            update_what_in_box_positions: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/grid/action/update_positions.html.twig'
+    grids:
+        vldmrk_admin_what_in_box:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: '%vldmrk.model.what_in_box.class%'
+                    repository:
+                        method: createListQueryBuilder
+                        arguments: ["expr:service('sylius.context.locale').getLocaleCode()", $productId]
+            sorting:
+                position: asc
+            limits: [50, 100, 200]
+            fields:
+                image:
+                    type: twig
+                    label: sylius.ui.image
+                    path: .
+                    options:
+                        template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/grid/field/image.html.twig'
+                        vars:
+                            th_class: 'w-1'
+                title:
+                    type: string
+                    label: vldmrk.form.what_in_box.title
+                    sortable: translation.title
+                code:
+                    type: twig
+                    label: sylius.ui.code
+                    sortable: ~
+                    options:
+                        template: '@SyliusAdmin/shared/grid/field/code.html.twig'
+                quantity:
+                    type: string
+                    label: sylius.ui.quantity
+                    sortable: ~
+                enabled:
+                    type: twig
+                    label: sylius.ui.enabled
+                    sortable: ~
+                    options:
+                        template: '@SyliusAdmin/shared/grid/field/boolean.html.twig'
+                position:
+                    type: twig
+                    label: sylius.ui.position
+                    path: .
+                    sortable: position
+                    options:
+                        template: '@VldmrkSyliusWhatInBoxPlugin/admin/what_in_box/grid/field/position.html.twig'
+                        vars:
+                            th_class: 'w-1'
+            filters:
+                code:
+                    type: string
+                    label: sylius.ui.code
+                title:
+                    type: string
+                    label: vldmrk.form.what_in_box.title
+                    options:
+                        fields: [translation.title]
+            actions:
+                main:
+                    update_positions:
+                        type: update_what_in_box_positions
+                        options:
+                            productId: $productId
+                    create:
+                        type: create
+                        options:
+                            link:
+                                parameters:
+                                    productId: $productId
+                item:
+                    update:
+                        type: update
+                        options:
+                            link:
+                                parameters:
+                                    id: resource.id
+                                    productId: $productId
+                    delete:
+                        type: delete
+                        options:
+                            link:
+                                parameters:
+                                    id: resource.id
+                                    productId: $productId

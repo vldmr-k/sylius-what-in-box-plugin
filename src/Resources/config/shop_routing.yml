@@ -1,3 +1,0 @@
-vldmrk_admin_what_in_box:
-    resource: "@VldmrkSyliusWhatInBoxPlugin/Resources/config/routing/shop/partial.yml"
-    prefix: /_partial
